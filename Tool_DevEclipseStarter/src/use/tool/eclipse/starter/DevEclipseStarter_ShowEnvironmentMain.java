@@ -2,6 +2,7 @@ package use.tool.eclipse.starter;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.concurrent.SynchronousQueue;
 
 
 /**Klasse, mit der man sich die per Batch beim Eclipsstart übergebenen Variablen ansehen kann.
@@ -95,6 +96,22 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				//Umgebungsvariablen an die Methode des konkreten Projekts durchreichen
 				//Sie sind pro Maschine/Eclipse Instanz ggfs. unterschiedlich
 				//Nicht vergessen: Diese Umgebungsvariablen werden NUR beim Eclipsestart(!) im entsprechenden Starter gesetzt.
+				System.out.println("Merke: Es gibt viele Platzhalter, die Eclipse z.B. in Startkonfigurationen verwenden kann.");
+				System.out.println("       Damit diese aber im Quellcode verwendet werden können, müssen sie in der Launch-Konfiguration definert werden.");
+				System.out.println("       Z.B.: -Dmy.workspace=${workspace_loc:}");
+				System.out.println("             So würde dieser Wert dann in Jython ausgelesen und für den classpath genutzt:");
+				System.out.println("             from java.lang import System");
+				System.out.println("             sWorkspace = System.getProperty(\"my.workspace\")");
+				System.out.println("             sClasspath = sWorkspace + r\"\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine\\target\\classes\""); 
+				System.out.println("             sys.path.append(sClasspath)");
+				System.out.println("       Diesen Startmechanismus habe ich für bestimmte in einer Batch gekapselt, die diese Werte als Umgebungsvariablen speichert.");
+				System.out.println("       Mit der Batch muss Eclipse gestartet werden. Die Batch bindet dabei auch 'geheime' Werte wie API-KEYs von anderer Stelle ein.");
+				System.out.println("             So würde dieser Wert dann in Jython ausgelesen:");
+				System.out.println("             import os");
+				System.out.println("             sWorkspace = os.environ.get(\"MY_DATA\")"); 
+				System.out.println("             if not sWorkspace:");
+				System.out.println("             	raise Exception(\"Umgebungsvariable MY_DATA nicht gesetzt!\")");
+				System.out.println();
 				System.out.println("Vorhandene Umgebungsvariablen, seit Eclipsestart.");				
 				System.out.println("Genutzt in JAZxJgit: ...");
 				System.out.println("Pfad zum Eclipse repo (sRLZZZ):\t" + System.getenv("sRLZZZ"));
@@ -113,10 +130,12 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				System.out.println();
 				System.out.println("Erstellt für den Eclipse Start per Kommandozeile: ...");
 				System.out.println("Pfad zur Eclipse Version (MY_ECLIPSE):\t" +System.getenv("MY_ECLIPSE"));
-				System.out.println("Pfad zur Java Version:\t\t" +System.getenv("MY_JAVA"));
-				System.out.println("Pfad zum Eclipse Workspace:\t" + System.getenv("MY_DATA"));
+				System.out.println("Pfad zur Java Version (MY_JAVA):\t\t" +System.getenv("MY_JAVA"));
+				System.out.println("Pfad zum Eclipse Workspace (MY_DATA):\t" + System.getenv("MY_DATA"));
 				System.out.println("\t(Merke: Wichtig für Jython: ...");
-				System.out.println("\tAus Jython kann man nicht so leicht auch den Workspace ermitteln wie aus Java\n\tund wir brauchen das schon um FileEasyZZZ etc. überhaupt importieren zu können)");
+				System.out.println("\tAus Jython/Python kann man nicht so leicht auch den Workspace ermitteln wie aus Java\n\tund wir brauchen das schon um FileEasyZZZ etc. überhaupt importieren zu können)");
+				System.out.println("\tBespiel für Python und wie man den Pfad holt: ");
+				System.out.println("\t");
 								
 			} catch (IllegalStateException e) {
 				e.printStackTrace();		

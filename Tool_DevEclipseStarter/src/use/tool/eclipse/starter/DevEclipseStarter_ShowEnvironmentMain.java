@@ -135,7 +135,8 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				System.out.println("\t(Merke: Wichtig für Jython: ...");
 				System.out.println("\tAus Jython/Python kann man nicht so leicht auch den Workspace ermitteln wie aus Java\n\tund wir brauchen das schon um FileEasyZZZ etc. überhaupt importieren zu können)");
 				System.out.println("\tBespiel für Python und wie man den Pfad holt: ");
-				System.out.println("\t");
+				System.out.println("\t\tcmd.exe");
+				System.out.println("\t\twhere python");
 								
 			} catch (IllegalStateException e) {
 				e.printStackTrace();		

@@ -4,6 +4,9 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.concurrent.SynchronousQueue;
 
+import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.reflection.ReflectWorkspaceZZZ;
+
 
 /**Klasse, mit der man sich die per Batch beim Eclipsstart übergebenen Variablen ansehen kann.
  * 
@@ -112,9 +115,12 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				System.out.println("             if not sWorkspace:");
 				System.out.println("             	raise Exception(\"Umgebungsvariable MY_DATA nicht gesetzt!\")");
 				System.out.println();
+				System.out.println("Informationen zur Laufzeit ermittelbar:");
+				System.out.println("ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath():\t" + ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning());
+				System.out.println();
 				System.out.println("Vorhandene Umgebungsvariablen, seit Eclipsestart.");				
 				System.out.println("Genutzt in JAZxJgit: ...");
-				System.out.println("Pfad zum Eclipse repo (sRLZZZ):\t" + System.getenv("sRLZZZ"));
+				System.out.println("Pfad zum Eclipse repo (sRLZZZ):\t" + ReflectWorkspaceZZZ.readRepoPath());
 				System.out.println("Pfad zu cacert (MY_TRUSTSTORE):\t\t" + System.getenv("MY_TRUSTSTORE"));
 				System.out.println("Github Domain (sRRHZZZ):\t\t" + System.getenv("sRRHZZZ"));		
 				System.out.println("Github Account (sRRACZZZ):\t\t" + System.getenv("sRRACZZZ"));
@@ -140,6 +146,8 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 								
 			} catch (IllegalStateException e) {
 				e.printStackTrace();		
+			} catch (ExceptionZZZ e) {
+				e.printStackTrace();
 			}
 		}//end main:
 	}

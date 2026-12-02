@@ -107,7 +107,7 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				System.out.println("             sWorkspace = System.getProperty(\"my.workspace\")");
 				System.out.println("             sClasspath = sWorkspace + r\"\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine\\target\\classes\""); 
 				System.out.println("             sys.path.append(sClasspath)");
-				System.out.println("       Diesen Startmechanismus habe ich für bestimmte in einer Batch gekapselt, die diese Werte als Umgebungsvariablen speichert.");
+				System.out.println("       Dieser Startmechanismus ist für in einer Batch gekapselt, die diese Werte als Umgebungsvariablen speichert.");
 				System.out.println("       Mit der Batch muss Eclipse gestartet werden. Die Batch bindet dabei auch 'geheime' Werte wie API-KEYs von anderer Stelle ein.");
 				System.out.println("             So würde dieser Wert dann in Jython ausgelesen:");
 				System.out.println("             import os");
@@ -116,15 +116,15 @@ public class DevEclipseStarter_ShowEnvironmentMain {
 				System.out.println("             	raise Exception(\"Umgebungsvariable MY_DATA nicht gesetzt!\")");
 				System.out.println();
 				System.out.println("Informationen zur Laufzeit ermittelbar:");
-				System.out.println("ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath():\t" + ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning());
+				System.out.println("ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning():\t" + ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning());
 				System.out.println();
 				System.out.println("Vorhandene Umgebungsvariablen, seit Eclipsestart.");				
 				System.out.println("Genutzt in JAZxJgit: ...");
-				System.out.println("Pfad zum Eclipse repo (sRLZZZ):\t" + ReflectWorkspaceZZZ.readRepoPath());
+				System.out.println("Pfad zum Eclipse repo (sRLZZZ):\t\t\t" + ReflectWorkspaceZZZ.readRepoPath());
 				System.out.println("Pfad zu cacert (MY_TRUSTSTORE):\t\t" + System.getenv("MY_TRUSTSTORE"));
 				System.out.println("Github Domain (sRRHZZZ):\t\t" + System.getenv("sRRHZZZ"));		
 				System.out.println("Github Account (sRRACZZZ):\t\t" + System.getenv("sRRACZZZ"));
-				System.out.println("GitHub PAT (sPATZZZ):\t\t" + System.getenv("sPATZZZ"));				
+				System.out.println("GitHub PAT (sPATZZZ):\t\t\t" + System.getenv("sPATZZZ"));				
 				System.out.println();
 				System.out.println("Genutzt in PYZxOpenAi: ...");
 				System.out.println("Pfad zur .env Datei (sPLENVZZZ):\t" + System.getenv("sPLENVZZZ"));

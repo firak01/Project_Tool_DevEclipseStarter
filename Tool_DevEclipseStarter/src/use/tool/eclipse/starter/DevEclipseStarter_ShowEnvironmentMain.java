@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.concurrent.SynchronousQueue;
 
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.ReflectWorkspaceZZZ;
+import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 
 
 /**Klasse, mit der man sich die per Batch beim Eclipsstart übergebenen Variablen ansehen kann.
